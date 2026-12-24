@@ -155,6 +155,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; 
 }
 
 /* Newsletter */
+.nl-note { margin: 14px 0 0; font-family: var(--display); font-size: 14px; color: var(--ink-faint); text-align: center; }
+.nl-note a { color: inherit; }
 .newsletter { padding-block: 0 136px; }
 /* Brevo form, styled to match the site (Brevo's own CSS loads first, these rules override it) */
 .reach-news { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 16px; padding-top: 32px; border-top: 1px solid var(--line); text-align: center; }
@@ -185,6 +187,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; 
 .newsletter .input--hidden { display: none !important; }
 .newsletter .sib-form-message-panel { display: none; max-width: 640px; margin: 0 0 20px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-family: var(--display); font-size: 15px; color: var(--ink); }
 .newsletter #success-message { border-color: var(--pink); }
+.newsletter .sib-form-message-panel--active { display: block; }
 .newsletter .sib-notification__icon { display: none; }
 
 footer { background: var(--bg-deep); border-top: 1px solid var(--line); }
@@ -296,20 +299,20 @@ footer .row { display: flex; flex-wrap: wrap; gap: 6px 18px; }
             <div class="contact">Kiefholzstr. 19, Gewerbehof 2<br>12435 Berlin (Treptow)<br>Germany</div>
           </div>
           <div class="reach-news newsletter">
-            <h4>Newsletter</h4>
+            <h4 id="newsletter">Newsletter</h4>
           <!-- Brevo form (from Kris's Brevo account). Do not change ids, names or the action URL. -->
           <div class="sib-form">
             <div id="sib-form-container" class="sib-form-container">
               <div id="error-message" class="sib-form-message-panel">
                 <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
                   <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"></svg>
-                  <span class="sib-form-message-panel__inner-text">Deine Anmeldung konnte nicht gespeichert werden. Bitte versuche es erneut.</span>
+                  <span class="sib-form-message-panel__inner-text">Your subscription could not be saved. Please try again.</span>
                 </div>
               </div>
               <div id="success-message" class="sib-form-message-panel">
                 <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
                   <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"></svg>
-                  <span class="sib-form-message-panel__inner-text">Deine Anmeldung war erfolgreich.</span>
+                  <span class="sib-form-message-panel__inner-text">Thank you, your subscription was successful.</span>
                 </div>
               </div>
               <div id="sib-container" class="sib-container--large sib-container--vertical">
@@ -330,8 +333,9 @@ footer .row { display: flex; flex-wrap: wrap; gap: 6px 18px; }
                     </div>
                   </div>
                   <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1" autocomplete="off">
-                  <input type="hidden" name="locale" value="de">
+                  <input type="hidden" name="locale" value="en">
                 </form>
+                <p class="nl-note">You can unsubscribe at any time. <a href="datenschutz.html#newsletter">Privacy</a></p>
               </div>
             </div>
           </div>
@@ -513,18 +517,32 @@ document.querySelectorAll('.reveal').forEach(function (n) { io.observe(n); });
 </script>
 <script>
   /* Brevo form settings (messages from Kris's Brevo form) */
-  window.REQUIRED_CODE_ERROR_MESSAGE = 'Wähle bitte einen Ländervorwahl aus.';
-  window.LOCALE = 'de';
-  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "Die eingegebenen Informationen sind nicht gültig. Bitte überprüfe das Feldformat und versuche es erneut.";
-  window.REQUIRED_ERROR_MESSAGE = "Dieses Feld darf nicht leer sein. ";
-  window.GENERIC_INVALID_MESSAGE = "Die eingegebenen Informationen sind nicht gültig. Bitte überprüfe das Feldformat und versuche es erneut.";
-  window.INVALID_NUMBER = "Die eingegebenen Informationen sind nicht gültig. Bitte überprüfe das Feldformat und versuche es erneut.";
-  window.INVALID_DATE = "Bitte gib ein gültiges Datum ein";
-  window.REQUIRED_MULTISELECT_MESSAGE = 'Wähle bitte mindestens eine Option aus';
-  window.translation = { common: { selectedList: '{quantity} Liste ausgewählt', selectedLists: '{quantity} Listen ausgewählt', selectedOption: '{quantity} ausgewählt', selectedOptions: '{quantity} ausgewählt' } };
+  window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code.';
+  window.LOCALE = 'en';
+  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "This does not look right. Please check it and try again.";
+  window.REQUIRED_ERROR_MESSAGE = "Please fill in this field.";
+  window.GENERIC_INVALID_MESSAGE = "This does not look right. Please check it and try again.";
+  window.INVALID_NUMBER = "This does not look right. Please check it and try again.";
+  window.INVALID_DATE = "Please enter a valid date";
+  window.REQUIRED_MULTISELECT_MESSAGE = 'Please choose at least one option';
+  window.translation = { common: { selectedList: '{quantity} list selected', selectedLists: '{quantity} lists selected', selectedOption: '{quantity} selected', selectedOptions: '{quantity} selected' } };
   var AUTOHIDE = Boolean(0);
 </script>
-<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+<script>
+/* The newsletter script from Brevo is loaded only when someone uses the form */
+(function () {
+  var form = document.getElementById('sib-form'), done = false;
+  function load() {
+    if (done) return;
+    done = true;
+    var s = document.createElement('script');
+    s.src = 'https://sibforms.com/forms/end-form/build/main.js';
+    document.body.appendChild(s);
+  }
+  form.addEventListener('focusin', load);
+  form.addEventListener('pointerdown', load);
+})();
+</script>
 <script src="mail.js"></script>
 </body>
 </html>
