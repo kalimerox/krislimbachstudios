@@ -304,7 +304,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 6px 18px; }
               <div id="error-message" class="sib-form-message-panel">
                 <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
                   <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"></svg>
-                  <span class="sib-form-message-panel__inner-text">Your subscription could not be saved. Please try again.</span>
+                  <span class="sib-form-message-panel__inner-text">Something went wrong. Please try again. If you use an ad blocker, switch it off for this page.</span>
                 </div>
               </div>
               <div id="success-message" class="sib-form-message-panel">
@@ -514,31 +514,33 @@ var io = new IntersectionObserver(function (entries) {
 document.querySelectorAll('.reveal').forEach(function (n) { io.observe(n); });
 </script>
 <script>
-  /* Brevo form settings (messages from Kris's Brevo form) */
-  window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code.';
-  window.LOCALE = 'en';
-  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "This does not look right. Please check it and try again.";
-  window.REQUIRED_ERROR_MESSAGE = "Please fill in this field.";
-  window.GENERIC_INVALID_MESSAGE = "This does not look right. Please check it and try again.";
-  window.INVALID_NUMBER = "This does not look right. Please check it and try again.";
-  window.INVALID_DATE = "Please enter a valid date";
-  window.REQUIRED_MULTISELECT_MESSAGE = 'Please choose at least one option';
-  window.translation = { common: { selectedList: '{quantity} list selected', selectedLists: '{quantity} lists selected', selectedOption: '{quantity} selected', selectedOptions: '{quantity} selected' } };
-  var AUTOHIDE = Boolean(0);
-</script>
-<script>
-/* The newsletter script from Brevo is loaded only when someone uses the form */
+/* Newsletter: sends the form to Brevo in the background, without any script from Brevo */
 (function () {
-  var form = document.getElementById('sib-form'), done = false;
-  function load() {
-    if (done) return;
-    done = true;
-    var s = document.createElement('script');
-    s.src = 'https://sibforms.com/forms/end-form/build/main.js';
-    document.body.appendChild(s);
-  }
-  form.addEventListener('focusin', load);
-  form.addEventListener('pointerdown', load);
+  var form = document.getElementById('sib-form'), field = document.getElementById('EMAIL');
+  var error = form.querySelector('.entry__error'), button = document.querySelector('button[form="sib-form"]');
+  var ok = document.getElementById('success-message'), bad = document.getElementById('error-message'), busy = false;
+  form.noValidate = true;
+  function show(box, on) { box.classList.toggle('sib-form-message-panel--active', on); }
+  function wrong(text) { error.textContent = text; field.focus(); }
+  field.addEventListener('input', function () { error.textContent = ''; });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var v = field.value.trim();
+    show(ok, false); show(bad, false); error.textContent = '';
+    if (!v) return wrong('Please fill in your email address.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v)) return wrong('Please enter a valid email address.');
+    busy = true; button.disabled = true;
+    fetch(form.action + '?isAjax=1', { method: 'POST', body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.success) throw new Error('not saved');
+        if (/confirm/i.test(d.message || '')) ok.querySelector('.sib-form-message-panel__inner-text').textContent = 'Thank you. Please check your inbox and confirm your email address.';
+        show(ok, true); form.reset();
+      })
+      .catch(function () { show(bad, true); })
+      .then(function () { busy = false; button.disabled = false; });
+  });
 })();
 </script>
 <script src="mail.js"></script>
