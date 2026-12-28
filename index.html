@@ -108,8 +108,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; 
 .thumb .shade { position: absolute; inset: 0; background: rgba(15,14,17,.68); opacity: 0; transition: opacity .3s ease; }
 .thumb .info { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; text-align: left; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
 .thumb:hover .shade, .thumb:focus-visible .shade, .thumb:hover .info, .thumb:focus-visible .info { opacity: 1; transform: none; }
-.thumb.plays::after { content: ""; position: absolute; left: 16px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; background: var(--pink-bar); transition: opacity .25s ease; }
-.thumb.plays::before { content: ""; position: absolute; left: 32px; bottom: 29px; z-index: 1; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff; transition: opacity .25s ease; }
+.thumb.plays::after { content: ""; position: absolute; right: 16px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; background: var(--pink-bar); transition: opacity .25s ease; }
+.thumb.plays::before { content: ""; position: absolute; right: 29px; bottom: 29px; z-index: 1; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff; transition: opacity .25s ease; }
 @media (hover: hover) { .thumb.plays:hover::after, .thumb.plays:hover::before, .thumb.plays:focus-visible::after, .thumb.plays:focus-visible::before { opacity: 0; } }
 .thumb.active { box-shadow: 0 0 0 2px var(--pink); }
 .t { font-family: var(--display); font-size: 20px; font-weight: 500; line-height: 1.25; color: var(--pink); }
@@ -130,9 +130,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; 
 .poster { position: absolute; inset: 0; border: 0; padding: 0; background: none; cursor: pointer; }
 .poster { width: 100%; height: 100%; }
 .poster img { width: 100%; height: 100%; object-fit: cover; }
-.poster::after { content: ""; position: absolute; left: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); width: 60px; height: 60px; border-radius: 50%; background: var(--pink-bar); transition: background .25s ease; }
+.poster::after { content: ""; position: absolute; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); width: 60px; height: 60px; border-radius: 50%; background: var(--pink-bar); transition: background .25s ease; }
 .poster:hover::after { background: var(--pink); }
-.poster::before { content: ""; position: absolute; left: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 1; margin: 0 0 20px 23px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+.poster::before { content: ""; position: absolute; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 1; margin: 0 20px 20px 0; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
 
 /* About: text and portrait side by side, then network, contact and map in one row */
 .about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
