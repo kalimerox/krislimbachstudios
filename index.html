@@ -103,9 +103,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; 
 @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
 .card { min-width: 0; }
 .thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 5px; border: 0; padding: 0; background: var(--panel); cursor: pointer; }
-.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
-.thumb:hover img { transform: scale(1.04); }
-.thumb .shade { position: absolute; inset: 0; background: rgba(15,14,17,.68); opacity: 0; transition: opacity .3s ease; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .shade { position: absolute; inset: 0; background: rgba(15,14,17,.8); opacity: 0; transition: opacity .3s ease; }
 .thumb .info { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; text-align: left; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
 .thumb:hover .shade, .thumb:focus-visible .shade, .thumb:hover .info, .thumb:focus-visible .info { opacity: 1; transform: none; }
 .thumb.plays::after { content: ""; position: absolute; right: 16px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; background: var(--pink-bar); transition: opacity .25s ease; }
@@ -210,16 +209,9 @@ footer { background: var(--bg-deep); border-top: 1px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-block: 32px; font-family: var(--display); font-size: 13px; line-height: 1.7; color: var(--ink-faint); }
 footer .row { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
-/* Reveal on scroll, cards cascade in (same as marianahoyos.com) */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.in { opacity: 1; transform: none; }
-.reveal .card { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
-.reveal.in .card { opacity: 1; transform: none; }
-.reveal.in .card:nth-child(2) { transition-delay: .07s; }
-.reveal.in .card:nth-child(3) { transition-delay: .14s; }
-.reveal.in .card:nth-child(4) { transition-delay: .21s; }
-.reveal.in .card:nth-child(5) { transition-delay: .28s; }
-.reveal.in .card:nth-child(6) { transition-delay: .35s; }
+/* Sections fade in once on scroll: short, no movement */
+.reveal { opacity: 0; transition: opacity .3s ease; }
+.reveal.in { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
@@ -438,7 +430,8 @@ var MORE = [
   { title: 'Unheil', client: 'John Bock', role: 'Score, sound design, set recording, mix' },
   { title: 'Hell’s Bells', client: 'John Bock', role: 'Score, sound design, set recording' },
   { title: 'Dead + Juicy', client: 'John Bock', role: 'Sound design' },
-  { title: 'Blutsbrüder', client: 'Til Obladen (director)', role: 'Set recording, sound design, mix' }
+  { title: 'Blutsbrüder', client: 'Til Obladen (director)', role: 'Set recording, sound design, mix' },
+  { title: 'Track Story, with Peaches', client: 'Jean-Michel Jarre', role: 'Set recording, interview', play: 'youtube', id: 'SnLJeKWyL6Q' }
 ];
 
 /* SHOWREEL: shown in the player when the page opens */
