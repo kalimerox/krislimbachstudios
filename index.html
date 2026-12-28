@@ -121,6 +121,17 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; 
 .below .r { color: var(--pink); }
 @media (hover: none) { .thumb .info, .thumb .shade { display: none; } .below { display: flex; } }
 
+/* More projects: plain list behind a button */
+.more-toggle { margin-top: 32px; }
+.more { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); font-family: var(--display); font-size: 17px; line-height: 1.4; color: var(--ink-mute); }
+.more[hidden] { display: none; }
+.more li { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 24px; align-items: baseline; padding-block: 11px; border-bottom: 1px solid var(--line); }
+.mt { color: var(--ink); }
+button.mt { justify-self: start; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+button.mt::after { content: ""; display: inline-block; margin-left: 10px; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent var(--pink); }
+button.mt:hover, button.mt.active { color: var(--pink); }
+@media (max-width: 700px) { .more li { grid-template-columns: minmax(0, 1fr); } }
+
 /* Experimental work */
 .art-intro { margin-bottom: 36px; }
 .art-intro h3 { margin: 0 0 10px; font-size: 32px; }
@@ -253,6 +264,8 @@ footer .row { display: flex; flex-wrap: wrap; gap: 6px 18px; }
       </div>
     </div>
     <div class="grid" id="work-grid"></div>
+    <button type="button" class="ghost more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more">More projects</button>
+    <ul class="more" id="more" hidden></ul>
   </section>
 
   <section class="services reveal" aria-labelledby="services-h">
@@ -381,8 +394,8 @@ var WORK = [
     play: 'bunny', id: '776421/af3c9bd7-7cbf-4939-8edc-88ae0df7b761', thumb: 'img/yt-_9QXAfulvnI.jpg' },
   { title: 'Dream Baby Dream', client: 'Jazzfest Berlin / Berliner Festspiele', role: 'Sound supervision, recording, mix and master', note: 'Trailer at Berliner Festspiele \u2197',
     link: 'https://mediathek.berlinerfestspiele.de/en/jazzfest-berlin/2025/trailer-dream-baby-dream', thumb: 'img/dream-baby-dream.jpg' },
-  { title: 'FC Internat, Fußball ist unser Leben', client: 'KiKA / hr', role: 'Set recording, mixing, delivery', note: '',
-    play: 'bunny', id: '776421/6df6d899-1ac4-4b17-839f-d5fe245d1dd1', thumb: 'img/yt-yc-BrUa_Ll4.jpg' },
+  { title: 'Living Room', client: 'Verena Kuri (director)', role: 'Atmos surround mix', note: 'Clermont-Ferrand 2026 · Filmfestival Max Ophüls Preis 2027',
+    link: 'https://www.filmportal.de/film/living-room_4078c73e18e846349271adbcc2f6e523', thumb: 'img/living-room.jpg' },
   { title: 'International Transgender Day of Visibility 2024', client: 'Zalando', role: 'Set recording, mixing, sound design', note: '',
     play: 'youtube', id: 'NwmCVZtcyOo', thumb: 'img/yt-NwmCVZtcyOo.jpg' },
   { title: '5 Minutes On… Debussy', client: 'Daniel Barenboim', role: 'Set recording, mixing', note: '',
@@ -390,15 +403,30 @@ var WORK = [
   { title: 'Why I Run: One Berlin Marathon, three stories', client: 'Zalando', role: 'Set recording', note: '',
     play: 'youtube', id: 'IWIyxXMprsQ', thumb: 'img/yt-IWIyxXMprsQ.jpg' }
 ];
-/* Spare projects (move one up into WORK to swap):
-  { title: 'MTV Unplugged, the documentary', client: 'Max Raabe & Palast Orchester', role: 'Set recording', note: '',
-    play: 'youtube', id: 'quJJLWXkpAo', thumb: 'img/yt-quJJLWXkpAo.jpg' },
-  { title: 'The Making of Drone 100', client: 'Intel', role: '', note: '', play: 'youtube', id: 'eZ-js5zn-I0', thumb: 'img/yt-eZ-js5zn-I0.jpg' },
-  { title: 'Weil es manchmal eben sofort sein muss', client: 'IKEA', role: 'Set recording', note: '',
-    play: 'vimeo', id: '294532169', thumb: 'img/vimeo-294532169.jpg' },
-  { title: 'Drive By (Live Acoustic Session)', client: 'Alice Phoebe Lou', role: 'Recording, mixing, mastering', note: '',
-    play: 'youtube', id: '0Gy9hPE81MU', thumb: 'img/yt-0Gy9hPE81MU.jpg' },
-*/
+/* MORE: the text list behind the "More projects" button, newest first.
+   With play and id the title plays in the player above; without them it is plain text. */
+var MORE = [
+  { title: 'Cocoon', client: 'John Bock', role: 'Music, sound design' },
+  { title: 'Samsøe Samsøe', client: 'Zalando', role: 'Set recording, sound design' },
+  { title: 'Echoes From The Underground', client: 'Scalpers', role: 'Set recording' },
+  { title: 'FC Internat, Fußball ist unser Leben', client: 'KiKA / hr', role: 'Set recording, mixing, sound design', play: 'bunny', id: '776421/6df6d899-1ac4-4b17-839f-d5fe245d1dd1' },
+  { title: '7:1, Das Jahrhundertspiel', client: 'ZDF', role: 'Set recording, mixing' },
+  { title: 'Lust zu gärtnern?', client: 'Zalando', role: 'Set recording, mixing' },
+  { title: 'Cozy Girl', client: 'Zalando', role: 'Set recording' },
+  { title: 'Ex-Ego-Gynt', client: 'John Bock', role: 'Set recording' },
+  { title: 'Trajectories for a Landscape', client: 'Meg Stuart', role: 'Set recording' },
+  { title: 'Im Stelldichein des Phantoms', client: 'John Bock', role: 'Set recording' },
+  { title: 'MTV Unplugged, the documentary', client: 'Max Raabe & Palast Orchester', role: 'Set recording', play: 'youtube', id: 'quJJLWXkpAo' },
+  { title: 'Weil es manchmal eben sofort sein muss', client: 'IKEA', role: 'Set recording', play: 'vimeo', id: '294532169' },
+  { title: 'Unheil', client: 'John Bock', role: 'Score, sound design, set recording, mix' },
+  { title: 'Hell’s Bells', client: 'John Bock', role: 'Score, sound design, set recording' },
+  { title: 'Dead + Juicy', client: 'John Bock', role: 'Sound design' },
+  { title: 'Drive By (Live Acoustic Session)', client: 'Alice Phoebe Lou', role: 'Recording, mixing, mastering', play: 'youtube', id: '0Gy9hPE81MU' },
+  { title: 'Tim trifft', client: 'Julia Mücke (director)', role: 'Set recording, sound design, mixing' },
+  { title: 'Drone 100', client: 'Intel / Ars Electronica Futurelab', role: 'Set recording', play: 'youtube', id: 'eZ-js5zn-I0' },
+  { title: 'Oxfam', client: 'Julia Mücke (director)', role: 'Set recording' },
+  { title: 'Blutsbrüder', client: 'Til Obladen (director)', role: 'Set recording, sound design, mix' }
+];
 
 /* SHOWREEL: shown in the player when the page opens */
 var REEL = {
@@ -454,13 +482,12 @@ var screen = document.getElementById('screen');
 var closeBtn = document.getElementById('p-close');
 var thumbs = [];
 
-function openVideo(i) {
-  var w = WORK[i];
+function openVideo(w, button) {
   screen.innerHTML = '';
   screen.appendChild(frame(embedUrl(w.play, w.id), w.title));
   document.getElementById('p-title').textContent = w.title;
   document.getElementById('p-tag').textContent = [w.client, w.role].filter(Boolean).join(' · ');
-  thumbs.forEach(function (t, j) { t.classList.toggle('active', j === i); });
+  thumbs.forEach(function (t) { t.classList.toggle('active', t === button); });
   closeBtn.hidden = false;
   player.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -480,13 +507,32 @@ WORK.forEach(function (w, i) {
   ];
   var b;
   if (w.link) {
-    b = el('a', { class: 'thumb', href: w.link, target: '_blank', rel: 'noopener', 'aria-label': w.title + ', trailer, opens in a new tab' }, kids);
+    b = el('a', { class: 'thumb', href: w.link, target: '_blank', rel: 'noopener', 'aria-label': w.title + ', opens in a new tab' }, kids);
   } else {
     b = el('button', { type: 'button', class: 'thumb plays', 'aria-label': 'Play ' + w.title }, kids);
-    b.addEventListener('click', function () { openVideo(i); });
+    b.addEventListener('click', function () { openVideo(w, b); });
   }
   thumbs.push(b);
   grid.appendChild(el('article', { class: 'card' }, [b, el('div', { class: 'below' }, infoSpans(w))]));
+});
+
+/* More projects */
+var more = document.getElementById('more'), moreToggle = document.getElementById('more-toggle');
+MORE.forEach(function (w) {
+  var title;
+  if (w.play) {
+    title = el('button', { type: 'button', class: 'mt', text: w.title, 'aria-label': 'Play ' + w.title });
+    title.addEventListener('click', function () { openVideo(w, title); });
+    thumbs.push(title);
+  } else {
+    title = el('span', { class: 'mt', text: w.title });
+  }
+  more.appendChild(el('li', {}, [title, el('span', { text: w.client }), el('span', { text: w.role })]));
+});
+moreToggle.addEventListener('click', function () {
+  more.hidden = !more.hidden;
+  moreToggle.setAttribute('aria-expanded', String(!more.hidden));
+  moreToggle.textContent = more.hidden ? 'More projects' : 'Fewer projects';
 });
 
 function showReel() {
