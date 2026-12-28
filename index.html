@@ -136,7 +136,7 @@ button.mt:hover, button.mt.active { color: var(--pink); }
 /* Experimental work */
 .art-intro { margin-bottom: 36px; }
 .art-intro h3 { margin: 0 0 10px; font-size: 32px; }
-.art-intro p + p { margin-top: 14px; }
+.art-intro .ghost { margin-top: 22px; text-decoration: none; }
 .art-intro p { margin: 0; font-size: clamp(18px, 1.9vw, 25px); color: var(--ink-soft); font-weight: 200; }
 #art-player { margin-bottom: 48px; }
 .poster { position: absolute; inset: 0; border: 0; padding: 0; background: none; cursor: pointer; }
@@ -225,7 +225,6 @@ footer .row { display: flex; flex-wrap: wrap; gap: 6px 18px; }
     <a href="#top" class="brand">Kris Limbach Studios</a>
     <div class="links">
       <a href="#studio">Sound Agency</a>
-      <a href="#soundart">Sound Art</a>
       <a href="#about">About</a>
       <a class="ig" href="https://www.instagram.com/krislimbachstudios/" target="_blank" rel="noopener"><img src="img/instagram.png" alt="Instagram"></a>
     </div>
@@ -282,6 +281,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 6px 18px; }
     <div class="art-intro">
       <h3>Experimental Work</h3>
       <p>In my sound art I use film-editing techniques, prepared drums, tape manipulation, no-input mixing and a vast amount of raw and processed field recordings. My films wander between abstract live film and video manipulation and feature-like experimental cinema.</p>
+      <a class="ghost" href="https://krislimbach.com" target="_blank" rel="noopener">See my artist page ↗</a>
     </div>
     <div class="player" id="art-player" hidden>
       <div class="screen" id="art-screen"></div>
@@ -452,10 +452,10 @@ var ART = [
     play: 'bunny', id: '722601/cde23c70-fd9f-4097-886d-9ed72b77d576', action: 'Play',
     thumb: 'img/art-ohnmacht.jpg' },
   { title: 'Performance for film and tapes', year: '2026', text: 'Live with Super 8 and tapes, last at Filmrauschpalast, Berlin',
-    link: 'https://kalimerox.github.io/krislimbach/film-and-tapes.html', action: 'See more \u2197',
+    link: 'https://krislimbach.com/film-and-tapes.html', action: 'See more \u2197',
     thumb: 'img/art-film-tapes.jpg' },
   { title: 'T.A.T.V. #6', year: '2026', text: 'Expanded television festival, Galiläakirche Berlin, curator',
-    link: 'https://kalimerox.github.io/krislimbach/tatv.html', action: 'See more \u2197',
+    link: 'https://krislimbach.com/tatv.html', action: 'See more \u2197',
     thumb: 'img/art-tatv.jpg' },
   { title: 'Feedback for the last Shelter', year: '2026', text: 'Live with Ployz, Galiläakirche Berlin',
     link: 'https://youtu.be/soLKqLcRKGQ', action: 'Watch on YouTube \u2197',
