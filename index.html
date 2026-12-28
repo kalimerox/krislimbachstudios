@@ -129,9 +129,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; 
 .poster { position: absolute; inset: 0; border: 0; padding: 0; background: none; cursor: pointer; }
 .poster { width: 100%; height: 100%; }
 .poster img { width: 100%; height: 100%; object-fit: cover; }
-.poster::after { content: ""; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-sizing: border-box; transition: background .25s ease; }
+.poster::after { content: ""; position: absolute; left: 4%; bottom: 7%; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-sizing: border-box; transition: background .25s ease; }
 .poster:hover::after { background: rgba(255,255,255,.4); }
-.poster::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: 1; margin: -12px 0 0 -7px; border-style: solid; border-width: 12px 0 12px 21px; border-color: transparent transparent transparent #000; }
+.poster::before { content: ""; position: absolute; left: 4%; bottom: 7%; z-index: 1; margin: 0 0 21px 24px; border-style: solid; border-width: 11px 0 11px 19px; border-color: transparent transparent transparent #000; }
 
 /* About: text and portrait side by side, then network, contact and map in one row */
 .about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
