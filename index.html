@@ -233,6 +233,17 @@ footer .row { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .reveal.in { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+.svr { font-family: var(--display); }
+.svr > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 7fr) minmax(0, 3fr); gap: 28px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.svr h4 { margin: 0; font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: var(--pink); font-weight: 600; }
+.svr p { margin: 0; font-family: var(--display); font-size: clamp(20px, 1.6vw, 24px); line-height: 1.35; color: var(--ink); text-wrap: balance; }
+.svr .ex { font-size: 17px; }
+.svr small { display: block; margin-top: 2px; font-size: 15px; color: var(--ink-mute); }
+.ex-l { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.ex-l:hover { color: var(--pink); }
+.ex-l i { font-style: normal; font-size: .72em; color: var(--pink); margin-right: .55em; }
+.svr-also { margin: 24px 0 0; font-family: var(--display); font-size: 17px; color: var(--ink-mute); }
+@media (max-width: 800px) { .svr > div { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 20px 0; } .svr h4 { font-size: 15px; } }
 </style>
 </head>
 <body>
@@ -283,13 +294,13 @@ footer .row { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
   <section class="services reveal" aria-labelledby="services-h">
     <h3 id="services-h" class="sub">Services</h3>
-    <div class="svc">
-      <div><h4>Supervision</h4><ul><li>Sound supervision</li><li>Team and crew assembly</li><li>Coordination from set to delivery</li></ul></div>
-      <div><h4>Recording</h4><ul><li>Set recording</li><li>Ambisonics recording</li><li>Field recording and foley</li></ul></div>
-      <div><h4>Post</h4><ul><li>Sound design</li><li>Dialogue editing</li><li>Music editing</li><li>Dolby Atmos and stereo mixing</li></ul></div>
-      <div><h4>Music</h4><ul><li>Scoring and composition</li><li><button type="button" class="svc-more" id="mastering-toggle" aria-expanded="false" aria-controls="mastering">Mastering for vinyl and streaming<span class="plus" aria-hidden="true"></span></button></li></ul></div>
-      <div><h4>Acoustics</h4><ul><li>Studio and room treatment</li><li>Acoustic consulting</li></ul></div>
+    <div class="svr">
+      <div><h4>Supervision</h4><p>The sound of a whole project from set to delivery, with the right crew</p><p class="ex"><span class="ex-t" data-work="Dream Baby Dream"></span><small>Jazzfest Berlin</small></p></div>
+      <div><h4>Recording</h4><p>Set recording, field recording, Ambisonics and foley</p><p class="ex"><span class="ex-t" data-work="Liebe, D-Mark und Tod"></span><small>Cem Kaya</small></p></div>
+      <div><h4>Post</h4><p>Sound design, dialogue and music editing, Dolby Atmos and stereo mixing</p><p class="ex"><span class="ex-t" data-work="Living Room"></span><small>Verena Kuri, Atmos mix</small></p></div>
+      <div><h4>Music</h4><p>Scoring and composition, <button type="button" class="svc-more" id="mastering-toggle" aria-expanded="false" aria-controls="mastering">mastering for vinyl and streaming<span class="plus" aria-hidden="true"></span></button></p><p class="ex"><span class="ex-t" data-work="Drive By (Live Acoustic Session)"></span><small>Alice Phoebe Lou</small></p></div>
     </div>
+    <p class="svr-also">I also do acoustic treatment and consulting for studios and other rooms.</p>
     <div class="mastering" id="mastering" hidden>
       <ul class="more">
         <li><a class="mt" href="https://emittermicro.bandcamp.com/album/kamaitachi" target="_blank" rel="noopener">kamaitachi</a><span>Seiji Morimoto &amp; Andreas Voccia</span><span>2025</span></li>
@@ -523,6 +534,15 @@ function openVideo(w, button) {
   player.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/* Services: the example at the end of each row plays or links like the project of the same title */
+document.querySelectorAll('[data-work]').forEach(function (n) {
+  var w = WORK.concat(MORE_VIDEOS).filter(function (x) { return x.title === n.dataset.work; })[0];
+  if (!w) return;
+  var name = w.title.replace(/ \(.*/, ''), e;
+  if (w.play) { e = el('button', { type: 'button', class: 'ex-l', 'aria-label': 'Play: ' + name }, [el('i', { text: '\u25B6\uFE0E' }), document.createTextNode(name)]); e.addEventListener('click', function () { openVideo(w, e); }); }
+  else e = el('a', { class: 'ex-l', href: w.link, target: '_blank', rel: 'noopener', text: name + ' \u2197' });
+  n.appendChild(e);
+});
 function infoSpans(w) {
   var k = [el('span', { class: 't', text: w.title })];
   if (w.client) k.push(el('span', { class: 'c', text: w.client }));
