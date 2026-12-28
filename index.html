@@ -87,7 +87,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; 
 
 /* Work */
 .block { padding-block: 0 168px; }
-.player { margin-bottom: 40px; }
+/* Never taller than the window: bar, video and caption fit on one screen */
+.player { width: min(100%, max(300px, (100vh - 190px) * 16 / 9)); width: min(100%, max(300px, (100svh - 190px) * 16 / 9)); margin: 0 auto 40px; scroll-margin-top: 88px; }
 .player[hidden] { display: none; }
 .screen { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: #000; border-radius: 5px; overflow: hidden; }
 .screen iframe, .screen img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
@@ -136,7 +137,7 @@ button.mt:hover, button.mt.active { color: var(--pink); }
 .art-intro h3 { margin: 0 0 10px; font-size: 32px; }
 .art-intro p + p { margin-top: 14px; }
 .art-intro p { margin: 0; font-size: clamp(18px, 1.9vw, 25px); color: var(--ink-soft); font-weight: 200; }
-#art-player { margin: 0 0 48px; }
+#art-player { margin-bottom: 48px; }
 .poster { position: absolute; inset: 0; border: 0; padding: 0; background: none; cursor: pointer; }
 .poster { width: 100%; height: 100%; }
 .poster img { width: 100%; height: 100%; object-fit: cover; }
@@ -496,7 +497,7 @@ function openVideo(w, button) {
   document.getElementById('p-tag').textContent = [w.client, w.role].filter(Boolean).join(' · ');
   thumbs.forEach(function (t) { t.classList.toggle('active', t === button); });
   closeBtn.hidden = false;
-  player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  player.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function infoSpans(w) {
@@ -550,6 +551,7 @@ function showReel() {
   poster.addEventListener('click', function () {
     screen.innerHTML = '';
     screen.appendChild(frame(REEL.src, REEL.title));
+    player.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   screen.appendChild(poster);
   document.getElementById('p-title').textContent = REEL.title;
@@ -576,7 +578,7 @@ ART.forEach(function (a) {
       artScreen.appendChild(frame(embedUrl(a.play, a.id), a.title));
       document.getElementById('art-title').textContent = a.title + ' (' + a.year + ')';
       artPlayer.hidden = false;
-      artPlayer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      artPlayer.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   } else {
     t = el('a', { class: 'thumb', href: a.link, target: '_blank', rel: 'noopener', 'aria-label': a.title + ', ' + a.action }, kids);
